@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+
+    <title>Shamshodbek – Foydali Bilimlar Portali</title>
+
+    <!-- Google uchun -->
+    <meta name="description" content="Shamshodbek tomonidan yaratilgan foydali bilimlar, hikmatli so‘zlar va savol-javob sayti.">
+    <meta name="keywords" content="Shamshodbek, bilim, hikmat, savol javob, foydali sayt">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        button.main-btn {
+            background: #ffcc00;
+            border: none;
+            padding: 15px 25px;
+            font-size: 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        section {
+            max-width: 900px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+        }
+
+        h2 {
+            color: #2a5298;
+        }
+
+        .quote {
+            background: #f0f6ff;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 5px solid #2a5298;
+            font-style: italic;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button.send-btn {
+            background: #2a5298;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .answer {
+            margin-top: 15px;
+            background: #e8ffe8;
+            padding: 12px;
+            border-radius: 6px;
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: #ddd;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Shamshodbek</h1>
+    <p>Foydali bilimlar, hikmatlar va avtomatik savol-javob portali</p>
+    <button class="main-btn" onclick="openSite()">
+        Bos, aslo afsuslanmaysan
+    </button>
+</header>
+
+<section id="mainContent">
+    <h2>📜 Hikmatli so‘zlar</h2>
+
+    <div class="quote">“Ilm – insonni baland qiladigan eng kuchli quroldir.”</div>
+    <div class="quote">“Bugun qilgan mehnating ertangi hayotingni belgilaydi.”</div>
+    <div class="quote">“Sabr qilgan odam oxir-oqibat yutadi.”</div>
+    <div class="quote">“O‘rganishdan to‘xtagan odam orqaga ketadi.”</div>
+
+    <h2>❓ Savolingni yoz</h2>
+    <input type="text" id="question" placeholder="Savolingni shu yerga yoz">
+    <button class="send-btn" onclick="autoAnswer()">Yuborish</button>
+
+    <div class="answer" id="answerBox"></div>
+</section>
+
+<footer>
+    © 2026 Shamshodbek | Barcha huquqlar himoyalangan
+</footer>
+
+<script>
+    function openSite() {
+        document.getElementById("mainContent").style.display = "block";
+        window.scrollTo(0, document.getElementById("mainContent").offsetTop);
+    }
+
+    function autoAnswer() {
+        let q = document.getElementById("question").value;
+        let answerBox = document.getElementById("answerBox");
+
+        if (q.trim() === "") {
+            alert("Iltimos savol yozing 😊");
+            return;
+        }
+
+        let answers = [
+            "Bu juda yaxshi savol. Harakat qilsang albatta natija bo‘ladi.",
+            "O‘rganishda davom et, eng to‘g‘ri yo‘ldasan.",
+            "Sabr va mehnat bilan hamma narsaga erishsa bo‘ladi.",
+            "Bu savol ko‘p odamlarni qiziqtiradi. Eng muhimi – boshlash.",
+            "Xato qilishdan qo‘rqma, xato – o‘sishning bir qismi."
+        ];
+
+        let randomAnswer = answers[Math.floor(Math.random() * answers.length)];
